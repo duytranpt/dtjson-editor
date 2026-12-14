@@ -1,0 +1,149 @@
+/*
+ * Maps vanilla-jsoneditor's CSS variables onto VS Code theme variables, so
+ * the editor follows any light, dark or high-contrast theme automatically.
+ * The library reads these variables from an ancestor, so they are set on body.
+ * VS Code adds `vscode-light` / `vscode-dark` / `vscode-high-contrast(-light)`
+ * classes to body.
+ */
+body {
+  /* Fonts */
+  --jse-font-family: var(--vscode-font-family);
+  --jse-font-size: var(--vscode-font-size);
+  --jse-font-family-mono: var(--vscode-editor-font-family);
+  --jse-font-size-mono: var(--vscode-editor-font-size);
+
+  /* Overall */
+  --jse-theme-color: var(--vscode-button-background);
+  --jse-theme-color-highlight: var(--vscode-button-hoverBackground);
+  --jse-background-color: var(--vscode-editor-background);
+  --jse-contents-background-color: var(--vscode-editor-background);
+  --jse-contents-cursor: var(--vscode-editorCursor-foreground);
+  --jse-text-color: var(--vscode-editor-foreground);
+  --jse-text-readonly: var(--vscode-disabledForeground);
+  --jse-main-border: 1px solid var(--vscode-panel-border, transparent);
+  --jse-menu-color: var(--vscode-button-foreground);
+  --jse-error-color: var(--vscode-errorForeground);
+  --jse-warning-color: var(--vscode-editorWarning-foreground);
+  --jse-info-color: var(--vscode-editorInfo-foreground);
+
+  /* Modals and tooltips */
+  --jse-modal-background: var(--vscode-editorWidget-background);
+  --jse-modal-code-background: var(--vscode-textCodeBlock-background);
+  --jse-tooltip-color: var(--vscode-editorHoverWidget-foreground);
+  --jse-tooltip-background: var(--vscode-editorHoverWidget-background);
+  --jse-tooltip-border: 1px solid var(--vscode-editorHoverWidget-border, transparent);
+  --jse-tooltip-action-button-background: var(--vscode-button-secondaryBackground);
+
+  /* Panels: gutter, search box */
+  --jse-panel-background: var(--vscode-editorGutter-background, var(--vscode-editor-background));
+  --jse-panel-background-border: 1px solid var(--vscode-editorWidget-border, transparent);
+  --jse-panel-border: 1px solid var(--vscode-editorWidget-border, transparent);
+  --jse-panel-color: var(--vscode-editorLineNumber-foreground);
+  --jse-panel-color-readonly: var(--vscode-disabledForeground);
+  --jse-panel-button-color: var(--vscode-foreground);
+  --jse-panel-button-background: transparent;
+  --jse-panel-button-color-highlight: var(--vscode-foreground);
+  --jse-panel-button-background-highlight: var(--vscode-toolbar-hoverBackground);
+
+  /* Navigation bar */
+  --jse-navigation-bar-background: var(--vscode-breadcrumb-background, var(--vscode-editor-background));
+  --jse-navigation-bar-background-highlight: var(--vscode-list-hoverBackground);
+  --jse-navigation-bar-dropdown-color: var(--vscode-breadcrumb-foreground);
+
+  /* Context menu */
+  --jse-context-menu-background: var(--vscode-menu-background);
+  --jse-context-menu-background-highlight: var(--vscode-menu-selectionBackground);
+  --jse-context-menu-separator-color: var(--vscode-menu-separatorBackground);
+  --jse-context-menu-color: var(--vscode-menu-foreground);
+  --jse-context-menu-pointer-background: var(--vscode-button-secondaryBackground);
+  --jse-context-menu-pointer-background-highlight: var(--vscode-button-secondaryHoverBackground);
+  --jse-context-menu-pointer-color: var(--vscode-button-secondaryForeground);
+
+  /* JSON keys and values: reuse the debugger's value colors, which every theme defines */
+  --jse-key-color: var(--vscode-debugTokenExpression-name, var(--vscode-editor-foreground));
+  --jse-value-color: var(--vscode-debugTokenExpression-value, var(--vscode-editor-foreground));
+  --jse-value-color-number: var(--vscode-debugTokenExpression-number, var(--vscode-editor-foreground));
+  --jse-value-color-boolean: var(--vscode-debugTokenExpression-boolean, var(--vscode-editor-foreground));
+  --jse-value-color-null: var(--vscode-debugTokenExpression-boolean, var(--vscode-editor-foreground));
+  --jse-value-color-string: var(--vscode-debugTokenExpression-string, var(--vscode-editor-foreground));
+  --jse-value-color-url: var(--vscode-textLink-foreground);
+  --jse-delimiter-color: var(--vscode-descriptionForeground);
+  --jse-edit-outline: 1px solid var(--vscode-focusBorder);
+
+  /* Selection, hover, search */
+  --jse-selection-background-color: var(--vscode-editor-selectionBackground);
+  --jse-selection-background-inactive-color: var(--vscode-editor-inactiveSelectionBackground);
+  --jse-hover-background-color: var(--vscode-list-hoverBackground);
+  --jse-active-line-background-color: var(--vscode-editor-lineHighlightBackground, transparent);
+  --jse-search-match-background-color: var(--vscode-editor-findMatchHighlightBackground);
+  --jse-search-match-color: var(--vscode-editor-findMatchHighlightBackground);
+  --jse-search-match-outline: 1px solid var(--vscode-editor-findMatchHighlightBorder, transparent);
+  --jse-search-match-active-color: var(--vscode-editor-findMatchBackground);
+  --jse-search-match-active-outline: 1px solid var(--vscode-editor-findMatchBorder, transparent);
+
+  /* Collapsed array sections and inline tags */
+  --jse-collapsed-items-background-color: var(--vscode-editorWidget-background);
+  --jse-collapsed-items-selected-background-color: var(--vscode-list-activeSelectionBackground);
+  --jse-collapsed-items-link-color: var(--vscode-textLink-foreground);
+  --jse-collapsed-items-link-color-highlight: var(--vscode-textLink-activeForeground);
+  --jse-tag-background: var(--vscode-badge-background);
+  --jse-tag-color: var(--vscode-badge-foreground);
+
+  /* Table mode */
+  --jse-table-header-background: var(--vscode-keybindingTable-headerBackground, var(--vscode-editorWidget-background));
+  --jse-table-header-background-highlight: var(--vscode-list-hoverBackground);
+  --jse-table-row-odd-background: var(--vscode-keybindingTable-rowsBackground, transparent);
+
+  /* Messages (e.g. parse errors) */
+  --jse-message-error-background: var(--vscode-inputValidation-errorBackground);
+  --jse-message-error-color: var(--vscode-foreground);
+  --jse-message-warning-background: var(--vscode-inputValidation-warningBackground);
+  --jse-message-warning-color: var(--vscode-foreground);
+  --jse-message-info-background: var(--vscode-inputValidation-infoBackground);
+  --jse-message-info-color: var(--vscode-foreground);
+  --jse-message-action-background: var(--vscode-button-secondaryBackground);
+  --jse-message-action-background-highlight: var(--vscode-button-secondaryHoverBackground);
+
+  /* Inputs, buttons, links */
+  --jse-input-background: var(--vscode-input-background);
+  --jse-input-border: 1px solid var(--vscode-input-border, transparent);
+  --jse-input-color: var(--vscode-input-foreground);
+  --jse-button-background: var(--vscode-button-secondaryBackground);
+  --jse-button-background-highlight: var(--vscode-button-secondaryHoverBackground);
+  --jse-button-color: var(--vscode-button-secondaryForeground);
+  --jse-button-primary-background: var(--vscode-button-background);
+  --jse-button-primary-background-highlight: var(--vscode-button-hoverBackground);
+  --jse-button-primary-color: var(--vscode-button-foreground);
+  --jse-button-secondary-background: var(--vscode-button-secondaryBackground);
+  --jse-button-secondary-background-highlight: var(--vscode-button-secondaryHoverBackground);
+  --jse-button-secondary-color: var(--vscode-button-secondaryForeground);
+  --jse-a-color: var(--vscode-textLink-foreground);
+  --jse-a-color-highlight: var(--vscode-textLink-activeForeground);
+
+  /* Dropdowns (svelte-select inside the library) */
+  --jse-svelte-select-background: var(--vscode-dropdown-background);
+  --jse-svelte-select-border: 1px solid var(--vscode-dropdown-border, transparent);
+  --list-background: var(--vscode-dropdown-listBackground, var(--vscode-dropdown-background));
+  --item-hover-bg: var(--vscode-list-hoverBackground);
+  --input-color: var(--vscode-dropdown-foreground);
+}
+
+/* Some library internals branch on this flag (e.g. icon contrast). */
+body.vscode-dark,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) {
+  --jse-theme: dark;
+}
+
+/* High contrast themes rely on explicit borders instead of background shades. */
+body.vscode-high-contrast,
+body.vscode-high-contrast-light {
+  --jse-main-border: 1px solid var(--vscode-contrastBorder);
+  --jse-panel-border: 1px solid var(--vscode-contrastBorder);
+  --jse-edit-outline: 1px solid var(--vscode-contrastActiveBorder);
+}
+
+body.vscode-high-contrast .mode-switch__button[aria-pressed='true'],
+body.vscode-high-contrast-light .mode-switch__button[aria-pressed='true'] {
+  outline: 1px solid var(--vscode-contrastActiveBorder);
+  outline-offset: -2px;
+}

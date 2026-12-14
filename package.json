@@ -1,0 +1,203 @@
+{
+  "name": "vscode-json-editor",
+  "displayName": "JSON Editor",
+  "description": "Edit JSON files as a tree or as text, and compare them side by side — inside VS Code, on the original document (save, undo and redo stay native).",
+  "version": "0.1.0",
+  "publisher": "duytc",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duytranpt/vscode-json-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/duytranpt/vscode-json-editor/issues"
+  },
+  "homepage": "https://github.com/duytranpt/vscode-json-editor#readme",
+  "private": true,
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#1b4f9c",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Formatters",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "json",
+    "tree",
+    "editor",
+    "viewer",
+    "diff",
+    "compare",
+    "format",
+    "minify",
+    "validate"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsonEditor.open",
+        "title": "Open JSON Editor",
+        "category": "JSON Editor"
+      },
+      {
+        "command": "jsonEditor.format",
+        "title": "Format JSON",
+        "category": "JSON Editor"
+      },
+      {
+        "command": "jsonEditor.minify",
+        "title": "Minify JSON",
+        "category": "JSON Editor"
+      },
+      {
+        "command": "jsonEditor.validate",
+        "title": "Validate JSON",
+        "category": "JSON Editor"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "jsonEditor.editor",
+        "displayName": "JSON Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.json"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "configuration": {
+      "title": "JSON Editor",
+      "properties": {
+        "jsonEditor.indentation": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 8,
+          "markdownDescription": "Number of spaces used when the tree view writes JSON back to the document."
+        },
+        "jsonEditor.syncDebounce": {
+          "type": "integer",
+          "default": 300,
+          "minimum": 0,
+          "maximum": 2000,
+          "markdownDescription": "Delay in milliseconds before edits in the JSON Editor are validated and written to the document."
+        },
+        "jsonEditor.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show the status bar (validity, structure counts, line count, saved state) at the bottom of the JSON Editor."
+        },
+        "jsonEditor.defaultMode": {
+          "type": "string",
+          "enum": [
+            "tree",
+            "text"
+          ],
+          "default": "tree",
+          "enumDescriptions": [
+            "Tree view",
+            "Text (code) view"
+          ],
+          "markdownDescription": "View shown in the editor pane when a JSON Editor opens. It can be switched at any time with the `text | tree` switch."
+        },
+        "jsonEditor.autoExpandTree": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Expand the tree automatically when a document opens, down to `#jsonEditor.maxAutoExpandDepth#` levels."
+        },
+        "jsonEditor.maxAutoExpandDepth": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 20,
+          "markdownDescription": "How many levels `#jsonEditor.autoExpandTree#` expands."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "jsonEditor.format",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f",
+        "when": "activeCustomEditorId == 'jsonEditor.editor'"
+      },
+      {
+        "command": "jsonEditor.minify",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "activeCustomEditorId == 'jsonEditor.editor'"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "jsonEditor.open",
+          "when": "resourceExtname == .json"
+        },
+        {
+          "command": "jsonEditor.format",
+          "when": "activeCustomEditorId == 'jsonEditor.editor'"
+        },
+        {
+          "command": "jsonEditor.minify",
+          "when": "activeCustomEditorId == 'jsonEditor.editor'"
+        },
+        {
+          "command": "jsonEditor.validate",
+          "when": "activeCustomEditorId == 'jsonEditor.editor'"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "jsonEditor.open",
+          "when": "resourceExtname == .json",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "build:prod": "node esbuild.js --production",
+    "vscode:prepublish": "npm run build:prod",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p webview/tsconfig.json --noEmit && tsc -p tests/unit/tsconfig.json --noEmit",
+    "test:unit": "vitest run",
+    "pretest:integration": "npm run build && tsc -p tests/integration/tsconfig.json",
+    "test:integration": "node out/tests/integration/runTests.js",
+    "test": "npm run typecheck && npm run test:unit && npm run test:integration",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/merge": "^6.13.0",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "vanilla-jsoneditor": "^3.13.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.28.2",
+    "mocha": "^11.8.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
