@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Breaking:** renamed to **DTJson Editor**. The extension id is now `duytc.dtjson-editor`, and commands, settings and the editor id moved from `jsonEditor.*` to `dtjsonEditor.*`. Uninstall the old `duytc.vscode-json-editor`, and move any `jsonEditor.*` settings or custom keybindings to the new names.
+- The compare pane is hidden by default; each editor tab remembers whether it is open.
+- New command **DTJson Editor: Toggle Compare** with the shortcut `Ctrl+Cmd+C` (macOS) / `Ctrl+Alt+C` (Windows, Linux).
+- Commands for every other toolbar action and for the view mode, so each can get its own shortcut: Expand All, Collapse All, Copy JSON, Search, Refresh, Show Text View, Show Tree View (no default keys).
+
 ## 0.1.0
 
 First release.

@@ -3,7 +3,7 @@ import type { DocumentCommand, EditorAction, EditorMode, ExtensionMessage } from
 
 const DOCUMENT_COMMANDS: ReadonlyArray<DocumentCommand> = ['undo', 'redo', 'save', 'format', 'minify', 'validate', 'copy', 'refresh'];
 const MODES: ReadonlyArray<EditorMode> = ['tree', 'text'];
-const EDITOR_ACTIONS: ReadonlyArray<EditorAction> = ['format', 'minify', 'validate', 'copy', 'refresh', 'expandAll', 'collapseAll', 'search'];
+const EDITOR_ACTIONS: ReadonlyArray<EditorAction> = ['format', 'minify', 'validate', 'copy', 'refresh', 'expandAll', 'collapseAll', 'search', 'toggleCompare', 'showText', 'showTree'];
 
 /**
  * Validates messages arriving on `window.message`. The host is trusted, but the

@@ -5,7 +5,7 @@ import { DocumentManager } from '../../src/managers/DocumentManager';
 import { WebviewSession } from '../../src/managers/WebviewSession';
 import type { ExtensionMessage } from '../../src/types/MessageTypes';
 
-const VIEW_TYPE = 'jsonEditor.editor';
+const VIEW_TYPE = 'dtjsonEditor.editor';
 const VALID = '{\n  "name": "John",\n  "age": 25\n}\n';
 const INVALID = '{\n  "name": "John",\n  "age":\n}\n';
 
@@ -53,7 +53,7 @@ async function waitUntil(predicate: () => boolean, label: string): Promise<void>
 }
 
 suite('Synchronization (Extension Host side)', () => {
-  const log = vscode.window.createOutputChannel('JSON Editor (tests)', { log: true });
+  const log = vscode.window.createOutputChannel('DTJson Editor (tests)', { log: true });
   const disposables: vscode.Disposable[] = [];
   let documentManager: DocumentManager;
   let fileCounter = 0;
@@ -242,7 +242,7 @@ suite('Synchronization (Extension Host side)', () => {
   test('pushes new settings when the configuration changes', async () => {
     const document = await createDocument(VALID);
     const panel = await connect(document);
-    const config = vscode.workspace.getConfiguration('jsonEditor');
+    const config = vscode.workspace.getConfiguration('dtjsonEditor');
     await config.update('indentation', 4, vscode.ConfigurationTarget.Workspace);
     try {
       await panel.waitFor('configure', (message) => message.settings.indentation === 4);

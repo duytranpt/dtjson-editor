@@ -3,9 +3,9 @@ import type { EditorMode, EditorSettings } from '../types/MessageTypes';
 
 const MODES: ReadonlyArray<EditorMode> = ['tree', 'text'];
 
-export const SETTINGS_SECTION = 'jsonEditor';
+export const SETTINGS_SECTION = 'dtjsonEditor';
 
-/** Reads `jsonEditor.*` for a document, clamping to the ranges declared in package.json. */
+/** Reads `dtjsonEditor.*` for a document, clamping to the ranges declared in package.json. */
 export function readEditorSettings(scope: vscode.Uri): EditorSettings {
   const config = vscode.workspace.getConfiguration(SETTINGS_SECTION, scope);
   return {

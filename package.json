@@ -1,18 +1,18 @@
 {
-  "name": "vscode-json-editor",
-  "displayName": "JSON Editor",
+  "name": "dtjson-editor",
+  "displayName": "DTJson Editor",
   "description": "Edit JSON files as a tree or as text, and compare them side by side — inside VS Code, on the original document (save, undo and redo stay native).",
   "version": "0.1.0",
   "publisher": "duytc",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/duytranpt/vscode-json-editor.git"
+    "url": "https://github.com/duytranpt/dtjson-editor.git"
   },
   "bugs": {
-    "url": "https://github.com/duytranpt/vscode-json-editor/issues"
+    "url": "https://github.com/duytranpt/dtjson-editor/issues"
   },
-  "homepage": "https://github.com/duytranpt/vscode-json-editor#readme",
+  "homepage": "https://github.com/duytranpt/dtjson-editor#readme",
   "private": true,
   "icon": "resources/icon.png",
   "galleryBanner": {
@@ -43,30 +43,70 @@
   "contributes": {
     "commands": [
       {
-        "command": "jsonEditor.open",
-        "title": "Open JSON Editor",
-        "category": "JSON Editor"
+        "command": "dtjsonEditor.open",
+        "title": "Open DTJson Editor",
+        "category": "DTJson Editor"
       },
       {
-        "command": "jsonEditor.format",
+        "command": "dtjsonEditor.format",
         "title": "Format JSON",
-        "category": "JSON Editor"
+        "category": "DTJson Editor"
       },
       {
-        "command": "jsonEditor.minify",
+        "command": "dtjsonEditor.minify",
         "title": "Minify JSON",
-        "category": "JSON Editor"
+        "category": "DTJson Editor"
       },
       {
-        "command": "jsonEditor.validate",
+        "command": "dtjsonEditor.validate",
         "title": "Validate JSON",
-        "category": "JSON Editor"
+        "category": "DTJson Editor"
+      },
+      {
+        "command": "dtjsonEditor.toggleCompare",
+        "title": "Toggle Compare",
+        "category": "DTJson Editor"
+      },
+      {
+        "command": "dtjsonEditor.expandAll",
+        "title": "Expand All",
+        "category": "DTJson Editor"
+      },
+      {
+        "command": "dtjsonEditor.collapseAll",
+        "title": "Collapse All",
+        "category": "DTJson Editor"
+      },
+      {
+        "command": "dtjsonEditor.copy",
+        "title": "Copy JSON",
+        "category": "DTJson Editor"
+      },
+      {
+        "command": "dtjsonEditor.search",
+        "title": "Search",
+        "category": "DTJson Editor"
+      },
+      {
+        "command": "dtjsonEditor.refresh",
+        "title": "Refresh",
+        "category": "DTJson Editor"
+      },
+      {
+        "command": "dtjsonEditor.showText",
+        "title": "Show Text View",
+        "category": "DTJson Editor"
+      },
+      {
+        "command": "dtjsonEditor.showTree",
+        "title": "Show Tree View",
+        "category": "DTJson Editor"
       }
     ],
     "customEditors": [
       {
-        "viewType": "jsonEditor.editor",
-        "displayName": "JSON Editor",
+        "viewType": "dtjsonEditor.editor",
+        "displayName": "DTJson Editor",
         "selector": [
           {
             "filenamePattern": "*.json"
@@ -76,28 +116,28 @@
       }
     ],
     "configuration": {
-      "title": "JSON Editor",
+      "title": "DTJson Editor",
       "properties": {
-        "jsonEditor.indentation": {
+        "dtjsonEditor.indentation": {
           "type": "integer",
           "default": 2,
           "minimum": 0,
           "maximum": 8,
           "markdownDescription": "Number of spaces used when the tree view writes JSON back to the document."
         },
-        "jsonEditor.syncDebounce": {
+        "dtjsonEditor.syncDebounce": {
           "type": "integer",
           "default": 300,
           "minimum": 0,
           "maximum": 2000,
-          "markdownDescription": "Delay in milliseconds before edits in the JSON Editor are validated and written to the document."
+          "markdownDescription": "Delay in milliseconds before edits in the DTJson Editor are validated and written to the document."
         },
-        "jsonEditor.showStatusBar": {
+        "dtjsonEditor.showStatusBar": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Show the status bar (validity, structure counts, line count, saved state) at the bottom of the JSON Editor."
+          "markdownDescription": "Show the status bar (validity, structure counts, line count, saved state) at the bottom of the DTJson Editor."
         },
-        "jsonEditor.defaultMode": {
+        "dtjsonEditor.defaultMode": {
           "type": "string",
           "enum": [
             "tree",
@@ -108,58 +148,96 @@
             "Tree view",
             "Text (code) view"
           ],
-          "markdownDescription": "View shown in the editor pane when a JSON Editor opens. It can be switched at any time with the `text | tree` switch."
+          "markdownDescription": "View shown in the editor pane when a DTJson Editor opens. It can be switched at any time with the `text | tree` switch."
         },
-        "jsonEditor.autoExpandTree": {
+        "dtjsonEditor.autoExpandTree": {
           "type": "boolean",
           "default": false,
-          "markdownDescription": "Expand the tree automatically when a document opens, down to `#jsonEditor.maxAutoExpandDepth#` levels."
+          "markdownDescription": "Expand the tree automatically when a document opens, down to `#dtjsonEditor.maxAutoExpandDepth#` levels."
         },
-        "jsonEditor.maxAutoExpandDepth": {
+        "dtjsonEditor.maxAutoExpandDepth": {
           "type": "integer",
           "default": 2,
           "minimum": 1,
           "maximum": 20,
-          "markdownDescription": "How many levels `#jsonEditor.autoExpandTree#` expands."
+          "markdownDescription": "How many levels `#dtjsonEditor.autoExpandTree#` expands."
         }
       }
     },
     "keybindings": [
       {
-        "command": "jsonEditor.format",
+        "command": "dtjsonEditor.format",
         "key": "ctrl+shift+f",
         "mac": "cmd+shift+f",
-        "when": "activeCustomEditorId == 'jsonEditor.editor'"
+        "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
       },
       {
-        "command": "jsonEditor.minify",
+        "command": "dtjsonEditor.minify",
         "key": "ctrl+shift+m",
         "mac": "cmd+shift+m",
-        "when": "activeCustomEditorId == 'jsonEditor.editor'"
+        "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
+      },
+      {
+        "command": "dtjsonEditor.toggleCompare",
+        "key": "ctrl+alt+c",
+        "mac": "ctrl+cmd+c",
+        "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
       }
     ],
     "menus": {
       "commandPalette": [
         {
-          "command": "jsonEditor.open",
+          "command": "dtjsonEditor.open",
           "when": "resourceExtname == .json"
         },
         {
-          "command": "jsonEditor.format",
-          "when": "activeCustomEditorId == 'jsonEditor.editor'"
+          "command": "dtjsonEditor.format",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
         },
         {
-          "command": "jsonEditor.minify",
-          "when": "activeCustomEditorId == 'jsonEditor.editor'"
+          "command": "dtjsonEditor.minify",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
         },
         {
-          "command": "jsonEditor.validate",
-          "when": "activeCustomEditorId == 'jsonEditor.editor'"
+          "command": "dtjsonEditor.validate",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
+        },
+        {
+          "command": "dtjsonEditor.toggleCompare",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
+        },
+        {
+          "command": "dtjsonEditor.expandAll",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
+        },
+        {
+          "command": "dtjsonEditor.collapseAll",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
+        },
+        {
+          "command": "dtjsonEditor.copy",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
+        },
+        {
+          "command": "dtjsonEditor.search",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
+        },
+        {
+          "command": "dtjsonEditor.refresh",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
+        },
+        {
+          "command": "dtjsonEditor.showText",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
+        },
+        {
+          "command": "dtjsonEditor.showTree",
+          "when": "activeCustomEditorId == 'dtjsonEditor.editor'"
         }
       ],
       "explorer/context": [
         {
-          "command": "jsonEditor.open",
+          "command": "dtjsonEditor.open",
           "when": "resourceExtname == .json",
           "group": "navigation"
         }

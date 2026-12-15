@@ -3,7 +3,7 @@ import { EDITOR_VIEW_TYPE } from '../constants';
 import { isJsonPath } from '../utils/jsonFile';
 
 /**
- * `jsonEditor.open`
+ * `dtjsonEditor.open`
  *
  * - From the Explorer context menu VS Code passes `(clickedUri, selectedUris)`;
  *   every selected `.json` file is opened.
@@ -13,7 +13,7 @@ import { isJsonPath } from '../utils/jsonFile';
 export async function openJsonEditor(clickedUri?: vscode.Uri, selectedUris?: vscode.Uri[]): Promise<void> {
   const candidates = resolveCandidateUris(clickedUri, selectedUris);
   if (candidates.length === 0) {
-    void vscode.window.showErrorMessage('JSON Editor: no active JSON file to open.');
+    void vscode.window.showErrorMessage('DTJson Editor: no active JSON file to open.');
     return;
   }
 
@@ -21,7 +21,7 @@ export async function openJsonEditor(clickedUri?: vscode.Uri, selectedUris?: vsc
   const rejected = candidates.length - jsonUris.length;
   if (rejected > 0) {
     void vscode.window.showWarningMessage(
-      `JSON Editor: skipped ${rejected} file(s) that are not .json files.`,
+      `DTJson Editor: skipped ${rejected} file(s) that are not .json files.`,
     );
   }
 

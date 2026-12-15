@@ -14,7 +14,14 @@ import type { JsonSyntaxError } from '../services/JsonValidator';
 export type DocumentCommand = 'undo' | 'redo' | 'save' | 'format' | 'minify' | 'validate' | 'copy' | 'refresh';
 
 /** Toolbar actions; view-only ones (expand/collapse/search) never reach the host. */
-export type EditorAction = Exclude<DocumentCommand, 'undo' | 'redo' | 'save'> | 'expandAll' | 'collapseAll' | 'search';
+export type EditorAction =
+  | Exclude<DocumentCommand, 'undo' | 'redo' | 'save'>
+  | 'expandAll'
+  | 'collapseAll'
+  | 'search'
+  | 'toggleCompare'
+  | 'showText'
+  | 'showTree';
 
 /** Messages sent from the Webview to the Extension Host. */
 export type WebviewMessage =

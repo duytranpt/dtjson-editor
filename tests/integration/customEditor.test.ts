@@ -3,8 +3,8 @@ import * as vscode from 'vscode';
 import type { DocumentRenderedEvent, WebviewErrorEvent } from '../../src/providers/JsonCustomEditorProvider';
 import type { JsonEditorExtensionApi } from '../../src/extension';
 
-const EXTENSION_ID = 'duytc.vscode-json-editor';
-const VIEW_TYPE = 'jsonEditor.editor';
+const EXTENSION_ID = 'duytc.dtjson-editor';
+const VIEW_TYPE = 'dtjsonEditor.editor';
 
 function workspaceUri(file: string): vscode.Uri {
   const folder = vscode.workspace.workspaceFolders?.[0];
@@ -28,6 +28,14 @@ async function waitFor(predicate: () => boolean, label: string, timeoutMs = 10_0
 }
 
 /** Resolves when the webview for `uri` confirmed rendering `version` (or any version if omitted). */
+async function waitForAsync(predicate: () => Promise<boolean>, label: string, timeoutMs = 10_000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  while (!(await predicate())) {
+    if (Date.now() > deadline) throw new Error(`Timed out waiting for: ${label}`);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
 function waitForRender(api: JsonEditorExtensionApi, uri: vscode.Uri, version?: number): Promise<DocumentRenderedEvent> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
@@ -72,15 +80,19 @@ suite('JSON custom editor', () => {
     if (expected) assert.equal(extension.extensionPath, expected);
   });
 
-  test('registers the jsonEditor.open command', async () => {
-    const commands = await vscode.commands.getCommands(true);
-    assert.ok(commands.includes('jsonEditor.open'));
+  test('registers every command contributed in package.json', async () => {
+    const contributed = (vscode.extensions.getExtension(EXTENSION_ID)?.packageJSON as {
+      contributes: { commands: Array<{ command: string }> };
+    }).contributes.commands.map((entry) => entry.command);
+    const registered = new Set(await vscode.commands.getCommands(true));
+    assert.ok(contributed.includes('dtjsonEditor.toggleCompare'));
+    assert.deepEqual(contributed.filter((command) => !registered.has(command)), []);
   });
 
   test('opens a URI (Explorer context menu) and renders both panels', async () => {
     const uri = workspaceUri('nested.json');
     const delivered = waitForRender(api, uri);
-    await vscode.commands.executeCommand('jsonEditor.open', uri);
+    await vscode.commands.executeCommand('dtjsonEditor.open', uri);
 
     await waitFor(() => customEditorTabs().some((tab) => tab.uri.toString() === uri.toString()), 'custom editor tab');
     const event = await delivered;
@@ -93,7 +105,7 @@ suite('JSON custom editor', () => {
     await vscode.window.showTextDocument(uri);
     const delivered = waitForRender(api, uri);
 
-    await vscode.commands.executeCommand('jsonEditor.open');
+    await vscode.commands.executeCommand('dtjsonEditor.open');
 
     await waitFor(() => customEditorTabs().some((tab) => tab.uri.toString() === uri.toString()), 'custom editor tab');
     await delivered;
@@ -102,7 +114,7 @@ suite('JSON custom editor', () => {
   test('opens every selected JSON file (multi-select) and loads each when revealed', async () => {
     const uris = [workspaceUri('simple.json'), workspaceUri('special.json')];
 
-    await vscode.commands.executeCommand('jsonEditor.open', uris[0], uris);
+    await vscode.commands.executeCommand('dtjsonEditor.open', uris[0], uris);
 
     const isOpen = (uri: vscode.Uri): boolean => customEditorTabs().some((tab) => tab.uri.toString() === uri.toString());
     await waitFor(() => uris.every(isOpen), 'all selected files opened');
@@ -119,14 +131,14 @@ suite('JSON custom editor', () => {
   test('renders a document with invalid JSON without webview errors', async () => {
     const uri = workspaceUri('invalid.json');
     const rendered = waitForRender(api, uri);
-    await vscode.commands.executeCommand('jsonEditor.open', uri);
+    await vscode.commands.executeCommand('dtjsonEditor.open', uri);
     await rendered;
   });
 
   test('renders two editors on the same document independently', async () => {
     const uri = workspaceUri('nested.json');
     const first = waitForRender(api, uri);
-    await vscode.commands.executeCommand('jsonEditor.open', uri);
+    await vscode.commands.executeCommand('dtjsonEditor.open', uri);
     await first;
 
     const second = waitForRender(api, uri);
@@ -138,25 +150,68 @@ suite('JSON custom editor', () => {
   test('palette commands Format/Minify run end to end through the real webview', async () => {
     const uri = workspaceUri('special.json');
     const rendered = waitForRender(api, uri);
-    await vscode.commands.executeCommand('jsonEditor.open', uri);
+    await vscode.commands.executeCommand('dtjsonEditor.open', uri);
     await rendered;
     const document = await vscode.workspace.openTextDocument(uri);
     const original = document.getText();
 
-    await vscode.commands.executeCommand('jsonEditor.minify');
+    await vscode.commands.executeCommand('dtjsonEditor.minify');
     await waitFor(() => !document.getText().includes('\n  '), 'document minified');
     assert.deepEqual(JSON.parse(document.getText()), JSON.parse(original), 'minify must not change any value');
 
     // The webview renders the host's change and acknowledges it.
     const reformatted = waitForRender(api, uri, document.version + 1);
-    await vscode.commands.executeCommand('jsonEditor.format');
+    await vscode.commands.executeCommand('dtjsonEditor.format');
     await waitFor(() => document.getText() === original, 'document formatted back to the original');
     await reformatted;
     await document.save();
   });
 
+  test('Toggle Compare opens and closes the compare panel in the real webview', async () => {
+    const uri = workspaceUri('nested.json');
+    const rendered = waitForRender(api, uri);
+    await vscode.commands.executeCommand('dtjsonEditor.open', uri);
+    await rendered;
+    const document = await vscode.workspace.openTextDocument(uri);
+
+    // Opening creates the merge view (CodeMirror styles under the webview CSP).
+    await vscode.commands.executeCommand('dtjsonEditor.toggleCompare');
+    // Messages reach the webview in order: once a later change is rendered,
+    // the toggle has been handled, and any failure was reported (teardown).
+    const edit = new vscode.WorkspaceEdit();
+    edit.insert(uri, new vscode.Position(0, 0), ' ');
+    const afterEdit = waitForRender(api, uri, document.version + 1);
+    await vscode.workspace.applyEdit(edit);
+    await afterEdit;
+
+    await vscode.commands.executeCommand('dtjsonEditor.toggleCompare');
+    await vscode.commands.executeCommand('undo');
+    await waitFor(() => !document.isDirty, 'edit undone');
+  });
+
+  test('view commands (copy, modes, expand/collapse, search, refresh) run through the real webview', async () => {
+    const uri = workspaceUri('nested.json');
+    const rendered = waitForRender(api, uri);
+    await vscode.commands.executeCommand('dtjsonEditor.open', uri);
+    await rendered;
+    const document = await vscode.workspace.openTextDocument(uri);
+
+    await vscode.env.clipboard.writeText('');
+    await vscode.commands.executeCommand('dtjsonEditor.copy');
+    await waitForAsync(async () => (await vscode.env.clipboard.readText()) === document.getText(), 'document copied');
+
+    for (const command of ['showText', 'collapseAll', 'showText', 'expandAll', 'search', 'showTree', 'showText']) {
+      await vscode.commands.executeCommand(`dtjsonEditor.${command}`);
+    }
+    // Refresh re-renders from the document; the render proves the webview handled
+    // everything before it (messages are ordered), and failures fail in teardown.
+    const refreshed = waitForRender(api, uri);
+    await vscode.commands.executeCommand('dtjsonEditor.refresh');
+    await refreshed;
+  });
+
   test('does not open non-JSON files', async () => {
-    await vscode.commands.executeCommand('jsonEditor.open', workspaceUri('notes.txt'));
+    await vscode.commands.executeCommand('dtjsonEditor.open', workspaceUri('notes.txt'));
     await new Promise((resolve) => setTimeout(resolve, 300));
     assert.equal(customEditorTabs().length, 0);
   });
@@ -172,7 +227,7 @@ suite('JSON custom editor', () => {
   test('pushes external TextDocument changes to the webview', async () => {
     const uri = workspaceUri('simple.json');
     const initial = waitForRender(api, uri);
-    await vscode.commands.executeCommand('jsonEditor.open', uri);
+    await vscode.commands.executeCommand('dtjsonEditor.open', uri);
     await initial;
 
     const document = await vscode.workspace.openTextDocument(uri);

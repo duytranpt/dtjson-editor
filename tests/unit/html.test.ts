@@ -7,7 +7,7 @@ const baseOptions = {
   nonce: 'abc123',
   scriptUri: 'https://webview.test/dist/webview/main.js',
   styleUri: 'https://webview.test/dist/webview/global.css',
-  title: 'JSON Editor – data.json',
+  title: 'DTJson Editor – data.json',
 };
 
 function extractCsp(html: string): string {

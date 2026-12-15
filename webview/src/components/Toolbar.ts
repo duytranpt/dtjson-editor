@@ -35,7 +35,7 @@ export class Toolbar {
     this.element = document.createElement('div');
     this.element.className = 'toolbar';
     this.element.setAttribute('role', 'toolbar');
-    this.element.setAttribute('aria-label', 'JSON Editor actions');
+    this.element.setAttribute('aria-label', 'DTJson Editor actions');
 
     for (const group of ACTION_GROUPS) {
       const groupElement = document.createElement('div');

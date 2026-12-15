@@ -11,6 +11,7 @@ import { StatusBar } from './components/StatusBar';
 import { Toolbar } from './components/Toolbar';
 import { TreePanel } from './components/TreePanel';
 import { installDocumentShortcuts } from './services/KeyboardShortcuts';
+import { TOGGLE_COMPARE_SHORTCUT } from './platform';
 import { DEFAULT_SETTINGS, LARGE_DOCUMENT_LENGTH, SyncManager, type SyncView } from './services/SyncManager';
 import { MAX_PERSISTED_COMPARE_LENGTH, type VsCodeBridge } from './services/VsCodeBridge';
 
@@ -68,22 +69,23 @@ export class App implements SyncView {
       },
       { text: state.compareText, label: state.compareLabel },
     );
-    this.editorPane = new EditorPane({ text: this.code.element, tree: this.tree.element }, [this.tree.staleBadge], (mode) => {
-      this.setMode(mode);
-      bridge.updateState({ mode });
-    });
+    this.editorPane = new EditorPane({ text: this.code.element, tree: this.tree.element }, [this.tree.staleBadge], (mode) =>
+      this.selectMode(mode),
+    );
 
     this.toolbar = new Toolbar((action) => this.runAction(action));
-    this.setComparePressed = this.toolbar.addToggle('Compare', 'Show or hide the compare panel', () => {
-      this.setCompareOpen(!this.compareOpen);
-      bridge.updateState({ compareOpen: this.compareOpen });
-    });
+    this.setComparePressed = this.toolbar.addToggle(
+      'Compare',
+      `Show or hide the compare panel (${TOGGLE_COMPARE_SHORTCUT})`,
+      () => this.toggleCompare(),
+    );
 
     this.split = new SplitLayout(this.editorPane.element, this.compare.element, {
       initialRatio: state.splitRatio,
       onRatioCommitted: (splitRatio) => bridge.updateState({ splitRatio }),
     });
-    this.compareOpen = state.compareOpen ?? true;
+    // Closed until opened once in this editor; the choice is then remembered per tab.
+    this.compareOpen = state.compareOpen ?? false;
     this.setCompareOpen(this.compareOpen);
     // Show exactly one view before the settings arrive; `defaultMode` still applies then.
     this.editorPane.setMode(state.mode ?? DEFAULT_SETTINGS.defaultMode);
@@ -169,10 +171,20 @@ export class App implements SyncView {
         this.updateToolbar();
         return;
       case 'expandAll':
-        this.tree.expandAll();
-        return;
       case 'collapseAll':
-        this.tree.collapseAll();
+        // From a command or keybinding the tree may be hidden: show it, so the result is visible.
+        this.selectMode('tree');
+        if (action === 'expandAll') this.tree.expandAll();
+        else this.tree.collapseAll();
+        return;
+      case 'showText':
+        this.selectMode('text');
+        return;
+      case 'showTree':
+        this.selectMode('tree');
+        return;
+      case 'toggleCompare':
+        this.toggleCompare();
         return;
       case 'search':
         // Search the visible view; the tree may not exist yet (invalid JSON).
@@ -185,6 +197,18 @@ export class App implements SyncView {
     this.mode = mode;
     this.editorPane.setMode(mode);
     this.updateToolbar();
+  }
+
+  /** A mode chosen by the user (switch, command, error reveal): applied and remembered for this tab. */
+  private selectMode(mode: EditorMode): void {
+    if (mode === this.mode) return;
+    this.setMode(mode);
+    this.bridge.updateState({ mode });
+  }
+
+  private toggleCompare(): void {
+    this.setCompareOpen(!this.compareOpen);
+    this.bridge.updateState({ compareOpen: this.compareOpen });
   }
 
   private setCompareOpen(open: boolean): void {
@@ -224,10 +248,7 @@ export class App implements SyncView {
     this.errorPanel.show(describeJsonError(error));
     if (error.position === undefined) return;
     // The error position only exists in the text view.
-    if (this.mode !== 'text') {
-      this.setMode('text');
-      this.bridge.updateState({ mode: 'text' });
-    }
+    this.selectMode('text');
     this.code.revealOffset(error.position);
   }
 

@@ -181,7 +181,7 @@ export class WebviewSession implements vscode.Disposable {
         // Act on the active editor; for a custom text editor VS Code routes
         // them to the TextDocument's undo stack.
         if (!this.panel.active) {
-          this.log.warn(`Ignoring ${command} from an inactive JSON Editor panel`);
+          this.log.warn(`Ignoring ${command} from an inactive DTJson Editor panel`);
           return;
         }
         await vscode.commands.executeCommand(command);

@@ -13,7 +13,7 @@ export interface JsonEditorExtensionApi {
 }
 
 export function activate(context: vscode.ExtensionContext): JsonEditorExtensionApi {
-  const log = vscode.window.createOutputChannel('JSON Editor', { log: true });
+  const log = vscode.window.createOutputChannel('DTJson Editor', { log: true });
   const provider = JsonCustomEditorProvider.register(context, log);
   context.subscriptions.push(log, ...registerCommands(provider));
   return {

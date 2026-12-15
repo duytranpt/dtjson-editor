@@ -80,8 +80,8 @@ export class JsonCustomEditorProvider implements vscode.CustomTextEditorProvider
   }
 
   /**
-   * Forwards a VS Code command (palette/keybinding) to the active JSON Editor.
-   * Returns false when no JSON Editor is active.
+   * Forwards a VS Code command (palette/keybinding) to the active DTJson Editor.
+   * Returns false when no DTJson Editor is active.
    */
   invokeOnActiveEditor(action: EditorAction): boolean {
     for (const session of this.sessions) {
@@ -100,7 +100,7 @@ export class JsonCustomEditorProvider implements vscode.CustomTextEditorProvider
       nonce: createNonce(),
       scriptUri: asset('main.js'),
       styleUri: asset('main.css'),
-      title: `JSON Editor – ${vscode.workspace.asRelativePath(document.uri)}`,
+      title: `DTJson Editor – ${vscode.workspace.asRelativePath(document.uri)}`,
     });
   }
 }

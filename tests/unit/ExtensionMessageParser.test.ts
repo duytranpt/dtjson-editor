@@ -11,6 +11,9 @@ describe('parseExtensionMessage', () => {
     { type: 'validationResult', valid: false, error: { message: 'Bad', line: 1, column: 2, position: 1 } },
     { type: 'commandResult', command: 'copy', ok: true, message: 'Copied' },
     { type: 'invokeAction', action: 'expandAll' },
+    { type: 'invokeAction', action: 'toggleCompare' },
+    { type: 'invokeAction', action: 'showText' },
+    { type: 'invokeAction', action: 'showTree' },
     { type: 'compareFile', ok: true, label: 'other.json', text: '{}' },
     { type: 'compareFile', ok: false, message: 'File is too large to compare' },
   ])('accepts %j', (message) => {

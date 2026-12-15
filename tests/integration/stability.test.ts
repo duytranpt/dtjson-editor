@@ -11,8 +11,8 @@ import type { ExtensionMessage } from '../../src/types/MessageTypes';
  * chains, external modifications (other editor, disk), close and reopen.
  */
 
-const EXTENSION_ID = 'duytc.vscode-json-editor';
-const VIEW_TYPE = 'jsonEditor.editor';
+const EXTENSION_ID = 'duytc.dtjson-editor';
+const VIEW_TYPE = 'dtjsonEditor.editor';
 const VALID = '{\n  "name": "John",\n  "age": 25\n}\n';
 
 class FakePanel {
@@ -46,7 +46,7 @@ async function waitUntil(predicate: () => boolean, label: string, timeoutMs = 10
 }
 
 suite('Stability (Phase 5)', () => {
-  const log = vscode.window.createOutputChannel('JSON Editor (stability tests)', { log: true });
+  const log = vscode.window.createOutputChannel('DTJson Editor (stability tests)', { log: true });
   const disposables: vscode.Disposable[] = [];
   let documentManager: DocumentManager;
   let api: JsonEditorExtensionApi;
@@ -218,7 +218,7 @@ suite('Stability (Phase 5)', () => {
     assert.equal(panel.sent.length, before, 'disposed session must not post');
   });
 
-  test('a large document (≈ 12 MB) opens in the JSON Editor and syncs an edit', async function () {
+  test('a large document (≈ 12 MB) opens in the DTJson Editor and syncs an edit', async function () {
     this.timeout(60_000);
     const users = Array.from({ length: 60_000 }, (_, i) => ({ id: i, name: `User ${i}`, tags: ['a', 'b'], address: { city: 'Hanoi', zip: `${10000 + i}` }, active: i % 2 === 0, note: 'x'.repeat(100) }));
     const text = `${JSON.stringify({ data: users }, null, 2)}\n`;
