@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - **Breaking:** renamed to **DTJson Editor**. The extension id is now `duytc.dtjson-editor`, and commands, settings and the editor id moved from `jsonEditor.*` to `dtjsonEditor.*`. Uninstall the old `duytc.vscode-json-editor`, and move any `jsonEditor.*` settings or custom keybindings to the new names.
 - The compare pane is hidden by default; each editor tab remembers whether it is open.

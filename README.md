@@ -16,13 +16,13 @@ The editor works directly on the file's VS Code document. Save, Undo/Redo, the d
 
 ## Installation
 
-The extension is distributed as a `.vsix` file (for example `dtjson-editor-0.1.0.vsix`).
+The extension is distributed as a `.vsix` file (for example `dtjson-editor-0.2.0.vsix`).
 
 - **From VS Code:** open the Extensions view (`Cmd+Shift+X` / `Ctrl+Shift+X`), click the `…` menu, choose **Install from VSIX…** and select the file.
 - **From a terminal:**
 
   ```sh
-  code --install-extension dtjson-editor-0.1.0.vsix
+  code --install-extension dtjson-editor-0.2.0.vsix
   ```
 
 Requires VS Code 1.90 or newer. To remove the extension, uninstall it from the Extensions view.

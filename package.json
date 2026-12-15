@@ -2,7 +2,7 @@
   "name": "dtjson-editor",
   "displayName": "DTJson Editor",
   "description": "Edit JSON files as a tree or as text, and compare them side by side — inside VS Code, on the original document (save, undo and redo stay native).",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "duytc",
   "license": "MIT",
   "repository": {
